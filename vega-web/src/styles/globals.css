@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-tertiary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer components {
+  /* Container */
+  .container-custom {
+    @apply w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-red-400 bg-clip-text text-transparent;
+  }
+
+  /* Button base */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary hover:bg-primary/90 text-white focus:ring-primary;
+  }
+
+  .btn-secondary {
+    @apply btn bg-quaternary hover:bg-quaternary/80 text-white focus:ring-quaternary;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-white/5 text-white focus:ring-white/20;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-quaternary rounded-lg overflow-hidden transition-all duration-200 hover:shadow-lg hover:shadow-primary/10;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-4 py-2 bg-quaternary border border-white/10 rounded-lg text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+  }
+}
+
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation utilities */
+  .animate-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  /* Aspect ratio utilities */
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-poster {
+    aspect-ratio: 2 / 3;
+  }
+}
+
+/* Video.js custom styles */
+.video-js {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-inter);
+}
+
+.video-js .vjs-big-play-button {
+  @apply border-none bg-primary/90 hover:bg-primary;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  margin-top: -40px;
+  margin-left: -40px;
+}
+
+.video-js .vjs-control-bar {
+  @apply bg-gradient-to-t from-black/80 to-transparent;
+  height: 4rem;
+}
+
+.video-js .vjs-progress-control .vjs-progress-holder {
+  @apply bg-white/20;
+}
+
+.video-js .vjs-play-progress {
+  @apply bg-primary;
+}
+
+/* Loading skeleton */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  @apply bg-gradient-to-r from-quaternary via-gray-800 to-quaternary bg-[length:200%_100%];
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
